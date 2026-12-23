@@ -7,3 +7,5 @@ The Arduino measures a voltage that changes with the temperature, because the th
 In the code, the analog reading is converted to Celsius, which sets the LED's brightness. There is also a fail-safe: if the sensor breaks or shorts, the LED stays at full brightness.
 
 ![Thermistor temperature over time](plot.png)
+
+![Circuit schematic](temp-controlled-fan.svg)
