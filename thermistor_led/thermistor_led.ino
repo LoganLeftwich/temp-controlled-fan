@@ -13,9 +13,12 @@ void loop() {
   float tempK = 1 / (0.001129148 + 0.000234125 * logR
                      + 0.0000000876741 * logR * logR * logR);
   float tempC = tempK - 273.15;
-  int brightness = map(tempC, 25, 30, 0, 255);
+  int brightness = map(tempC, 21, 24, 0, 255);
 
   brightness = constrain(brightness, 0, 255);
+  if (reading < 15 || reading > 1008) {
+  brightness = 255;
+}
   analogWrite(9, brightness);
   Serial.print(reading);
   Serial.print("  ");
