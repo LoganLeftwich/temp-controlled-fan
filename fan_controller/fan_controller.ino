@@ -11,6 +11,15 @@ void setup() {
 
 void loop() {
   float tempC = thermocouple.readCelsius();
+  if (isnan(tempC)) {
+    analogWrite(9, 255);
+    Serial.println("not a number");
+    delay(500);
+    return;
+  }
+  if (isnan(smooth)) {
+    smooth = tempC;
+  }
   smooth = 0.8*smooth+0.2*tempC;
   Serial.print("tempC: ");
   Serial.print(tempC);
